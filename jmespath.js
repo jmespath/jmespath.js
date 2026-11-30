@@ -790,6 +790,7 @@
               this._match(TOK_LBRACE);
               return this._parseMultiselectHash();
           }
+          this._errorToken(this._lookaheadToken(0));
       },
 
       _parseProjectionRHS: function(rbp) {

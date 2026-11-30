@@ -5,6 +5,16 @@ var compile = jmespath.compile;
 var strictDeepEqual = jmespath.strictDeepEqual;
 
 
+describe('compile', function() {
+    it('rejects a missing expression after a dot', function() {
+        ['a.', 'a[*].', 'a..b'].forEach(function(expression) {
+            assert.throws(function() { compile(expression); }, function(error) {
+                return error.name === 'ParserError';
+            });
+        });
+    });
+});
+
 describe('tokenize', function() {
     it('should tokenize unquoted identifier', function() {
         assert.deepEqual(tokenize('foo'),
